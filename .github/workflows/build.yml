@@ -1,0 +1,27 @@
+name: Build Shadow of the Colossus PSP
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: pspdev/pspdev:latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Compilar para PSP
+        run: make
+
+      - name: Salvar EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shadow-of-the-Colossus-PSP
+          path: EBOOT.PBP
